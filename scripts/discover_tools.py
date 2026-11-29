@@ -99,7 +99,7 @@ def search(entries, query='', category=None):
     query = query.rstrip()
     matches = match(query)
     # Preserve literal matches (including a lone ?) and internal punctuation.
-    if not matches and re.search(r'\w\?$', query):
+    if not matches and re.search(r'\w[?？]$', query):
         return match(query[:-1])
     return matches
 
