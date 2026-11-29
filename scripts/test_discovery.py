@@ -85,8 +85,17 @@ class DiscoveryTests(unittest.TestCase):
             ('newline LF?  ', None, ['newline-policy-audit']),
             ('SQLite foreign keys?', 'quality', ['sqlite-foreign-key-audit']),
             ('SQLite foreign keys?', 'filesystem', []),
+            ('newline LF？  ', 'filesystem', ['newline-policy-audit']),
+            ('SQLite foreign keys？', 'quality', ['sqlite-foreign-key-audit']),
+            ('SQLite foreign keys？', 'filesystem', []),
+            ('CSV headers？', 'data', ['csv-schema-contract']),
             ('?', None, ['playwright-run-audit']),
+            ('？', None, []),
             ('newline LF??', None, []),
+            ('newline LF？？', None, []),
+            ('newline LF?？', None, []),
+            ('newline LF？?', None, []),
+            ('newline？ LF', None, []),
             ('newline? LF', None, []),
             ('source map .map.js', None, []),
         ]
@@ -98,9 +107,11 @@ class DiscoveryTests(unittest.TestCase):
         literal = {'slug': 'literal', 'summary': 'what?', 'category': 'data'}
         near = {'slug': 'near', 'summary': 'what', 'category': 'data'}
         self.assertEqual(discovery.search([literal, near], 'what?'), [literal])
+        fullwidth_literal = {**literal, 'summary': 'what？'}
+        self.assertEqual(discovery.search([fullwidth_literal, near], 'what？'), [fullwidth_literal])
 
     def test_cli_validation_and_search_from_other_directory(self):
-        for args,count in [(['--query','cookie'],1),([],50)]:
+        for args,count in [(['--query','cookie'],1),(['--query','CSV headers？','--category','data'],1),([],50)]:
             result=subprocess.run([sys.executable,'-B',str(ROOT/'scripts/discover_tools.py'),*args],cwd=ROOT.parent,capture_output=True,text=True,timeout=10)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertEqual(json.loads(result.stdout)['count'],count)
