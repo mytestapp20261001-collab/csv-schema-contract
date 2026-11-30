@@ -11,9 +11,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class DiscoveryTests(unittest.TestCase):
     def setUp(self):
-        self.data = json.loads((ROOT / 'docs/tool-discovery.json').read_text())
-        self.inventory = json.loads((ROOT / 'docs/REPOSITORY_INVENTORY_50.json').read_text())
-        self.catalog = json.loads((ROOT / 'docs/tool-catalog.json').read_text())
+        self.data = json.loads((ROOT / 'docs/tool-discovery.json').read_text(encoding='utf-8'))
+        self.inventory = json.loads((ROOT / 'docs/REPOSITORY_INVENTORY_50.json').read_text(encoding='utf-8'))
+        self.catalog = json.loads((ROOT / 'docs/tool-catalog.json').read_text(encoding='utf-8'))
     def check(self, data=None):
         return discovery.validate(self.data if data is None else data, self.inventory, self.catalog)
     def test_exact_fixed_coverage(self):
@@ -109,6 +109,23 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(discovery.search([literal, near], 'what?'), [literal])
         fullwidth_literal = {**literal, 'summary': 'what？'}
         self.assertEqual(discovery.search([fullwidth_literal, near], 'what？'), [fullwidth_literal])
+
+    def test_cli_does_not_use_the_locale_default_for_catalog_files(self):
+        for args, expected_slug in ((['--validate'], None),
+                                    (['--query', 'cookie'], 'cookie-scope-audit')):
+            with self.subTest(args=args):
+                result = subprocess.run(
+                    [sys.executable, '-B', '-X', 'warn_default_encoding',
+                     '-W', 'error::EncodingWarning', str(ROOT / 'scripts/discover_tools.py'), *args],
+                    cwd=ROOT.parent, capture_output=True, encoding='utf-8', timeout=10,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                output = json.loads(result.stdout)
+                if expected_slug is None:
+                    self.assertTrue(output['valid'])
+                    self.assertEqual(output['tool_count'], 50)
+                else:
+                    self.assertEqual([tool['slug'] for tool in output['tools']], [expected_slug])
 
     def test_cli_validation_and_search_from_other_directory(self):
         for args,count in [(['--query','cookie'],1),(['--query','CSV headers？','--category','data'],1),([],50)]:

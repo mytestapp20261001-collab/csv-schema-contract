@@ -111,9 +111,9 @@ def main(argv=None):
     parser.add_argument('--validate', action='store_true', help='check IDs, cohorts, links, and smoke metadata only')
     args = parser.parse_args(argv)
     try:
-        discovery = json.loads((ROOT / 'docs/tool-discovery.json').read_text())
-        inventory = json.loads((ROOT / 'docs/REPOSITORY_INVENTORY_50.json').read_text())
-        catalog = json.loads((ROOT / 'docs/tool-catalog.json').read_text())
+        discovery = json.loads((ROOT / 'docs/tool-discovery.json').read_text(encoding='utf-8'))
+        inventory = json.loads((ROOT / 'docs/REPOSITORY_INVENTORY_50.json').read_text(encoding='utf-8'))
+        catalog = json.loads((ROOT / 'docs/tool-catalog.json').read_text(encoding='utf-8'))
         errors = validate(discovery, inventory, catalog)
     except (OSError, ValueError):
         errors = ['unreadable or malformed discovery data']
