@@ -136,5 +136,17 @@ class DiscoveryTests(unittest.TestCase):
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertTrue(json.loads(result.stdout)['valid'])
 
+class ReleaseValidatorTests(unittest.TestCase):
+    def test_release_validation_reads_repository_text_as_utf8(self):
+        result = subprocess.run(
+            [sys.executable, '-B', '-X', 'warn_default_encoding',
+             '-W', 'error::EncodingWarning', str(ROOT / 'scripts/validate_release.py')],
+            cwd=ROOT.parent, capture_output=True, encoding='utf-8', timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout),
+                         {'tool': 'csv-schema-contract', 'valid': True, 'errors': []})
+
+
 if __name__ == '__main__':
     unittest.main()
