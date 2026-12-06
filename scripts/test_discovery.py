@@ -110,6 +110,26 @@ class DiscoveryTests(unittest.TestCase):
         fullwidth_literal = {**literal, 'summary': 'what？'}
         self.assertEqual(discovery.search([fullwidth_literal, near], 'what？'), [fullwidth_literal])
 
+    def test_cli_finds_literal_work_terms_within_category(self):
+        cases = (
+            ('Node --env-file', 'env-loader-audit', 'quality', 'data'),
+            ('PRAGMA foreign_key_check', 'sqlite-foreign-key-audit', 'quality', 'data'),
+            ('LSP position encoding', 'lsp-position-edit-kit', 'quality', 'data'),
+        )
+        for query, expected_slug, category, other_category in cases:
+            for args, expected in (([], [expected_slug]),
+                                   (['--category', category], [expected_slug]),
+                                   (['--category', other_category], [])):
+                with self.subTest(query=query, args=args):
+                    result = subprocess.run(
+                        [sys.executable, '-B', str(ROOT / 'scripts/discover_tools.py'),
+                         '--query', query, *args],
+                        cwd=ROOT.parent, capture_output=True, encoding='utf-8', timeout=10,
+                    )
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    output = json.loads(result.stdout)
+                    self.assertEqual([tool['slug'] for tool in output['tools']], expected)
+
     def test_cli_does_not_use_the_locale_default_for_catalog_files(self):
         for args, expected_slug in ((['--validate'], None),
                                     (['--query', 'cookie'], 'cookie-scope-audit')):
