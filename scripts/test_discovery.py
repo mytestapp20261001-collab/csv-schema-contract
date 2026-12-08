@@ -115,6 +115,14 @@ class DiscoveryTests(unittest.TestCase):
             ('Node --env-file', 'env-loader-audit', 'quality', 'data'),
             ('PRAGMA foreign_key_check', 'sqlite-foreign-key-audit', 'quality', 'data'),
             ('LSP position encoding', 'lsp-position-edit-kit', 'quality', 'data'),
+            ('Windows reserved names', 'portable-path-audit', 'filesystem', 'quality'),
+            ('Windows reserved device names', 'portable-path-audit', 'filesystem', 'quality'),
+            ('duplicate INI keys', 'ini-section-collision-audit', 'data', 'quality'),
+            ('INI duplicate keys', 'ini-section-collision-audit', 'data', 'quality'),
+            ('Protobuf unknown fields', 'protobuf-relay-preservation-lab', 'data', 'quality'),
+            ('Protobuf unknown fields relay', 'protobuf-relay-preservation-lab', 'data', 'quality'),
+            ('JUnit XML', 'junit-result-contract', 'quality', 'data'),
+            ('JUnit XML counts', 'junit-result-contract', 'quality', 'data'),
         )
         for query, expected_slug, category, other_category in cases:
             for args, expected in (([], [expected_slug]),
