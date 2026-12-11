@@ -115,6 +115,10 @@ class DiscoveryTests(unittest.TestCase):
             ('Node --env-file', 'env-loader-audit', 'quality', 'data'),
             ('PRAGMA foreign_key_check', 'sqlite-foreign-key-audit', 'quality', 'data'),
             ('LSP position encoding', 'lsp-position-edit-kit', 'quality', 'data'),
+            ('LSP same-start TextEdit', 'lsp-position-edit-kit', 'quality', 'data'),
+            ('TextEdit insert same position', 'lsp-position-edit-kit', 'quality', 'data'),
+            ('ordered same-start inserts', 'lsp-position-edit-kit', 'quality', 'data'),
+            ('LSP same-start TextEdit？', 'lsp-position-edit-kit', 'quality', 'data'),
             ('Windows reserved names', 'portable-path-audit', 'filesystem', 'quality'),
             ('Windows reserved device names', 'portable-path-audit', 'filesystem', 'quality'),
             ('duplicate INI keys', 'ini-section-collision-audit', 'data', 'quality'),
@@ -137,6 +141,17 @@ class DiscoveryTests(unittest.TestCase):
                     self.assertEqual(result.returncode, 0, result.stderr)
                     output = json.loads(result.stdout)
                     self.assertEqual([tool['slug'] for tool in output['tools']], expected)
+
+    def test_cli_does_not_advertise_completion_item_edits(self):
+        result = subprocess.run(
+            [sys.executable, '-B', str(ROOT / 'scripts/discover_tools.py'),
+             '--query', 'CompletionItem additionalTextEdits'],
+            cwd=ROOT.parent, capture_output=True, encoding='utf-8', timeout=10,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertNotIn('lsp-position-edit-kit', [
+            tool['slug'] for tool in json.loads(result.stdout)['tools']
+        ])
 
     def test_cli_does_not_use_the_locale_default_for_catalog_files(self):
         for args, expected_slug in ((['--validate'], None),
