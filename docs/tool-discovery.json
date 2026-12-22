@@ -42,7 +42,7 @@
       "repository_url": "https://github.com/mytestapp20261001-collab/jsonl-stream-audit",
       "cohort": "new_40_preassigned",
       "guidance_group": "strong",
-      "summary": "Find bad JSONL records, object-boundary mistakes, blank lines, duplicate members, and oversized lines in a bounded offline export. Flags duplicate JSON keys within a record.",
+      "summary": "Find bad JSONL records, including malformed JSON, plus object-boundary mistakes, blank lines, duplicate members, and oversized lines in a bounded offline export. Flags duplicate JSON keys within a record.",
       "source_revision": "5c48cd21a0beee341c4c1e5ca1d3b5544677e293",
       "readme_url": "https://github.com/mytestapp20261001-collab/jsonl-stream-audit/blob/5c48cd21a0beee341c4c1e5ca1d3b5544677e293/README.md",
       "skill_url": "https://github.com/mytestapp20261001-collab/jsonl-stream-audit/blob/5c48cd21a0beee341c4c1e5ca1d3b5544677e293/SKILL.md",

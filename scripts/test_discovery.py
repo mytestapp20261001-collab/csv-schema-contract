@@ -129,6 +129,8 @@ class DiscoveryTests(unittest.TestCase):
             ('JUnit XML counts', 'junit-result-contract', 'quality', 'data'),
             ('JSON Pointer exists', 'json-pointer-preflight', 'data', 'quality'),
             ('JSONL duplicate JSON keys', 'jsonl-stream-audit', 'data', 'quality'),
+            ('malformed JSONL', 'jsonl-stream-audit', 'data', 'quality'),
+            ('bad JSONL', 'jsonl-stream-audit', 'data', 'quality'),
             ('Git merge conflict markers', 'git-conflict-marker-audit', 'filesystem', 'quality'),
             ('Playwright missing shards', 'playwright-run-audit', 'quality', 'data'),
         )
