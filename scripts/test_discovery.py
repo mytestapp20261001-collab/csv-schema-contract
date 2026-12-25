@@ -133,6 +133,9 @@ class DiscoveryTests(unittest.TestCase):
             ('bad JSONL', 'jsonl-stream-audit', 'data', 'quality'),
             ('Git merge conflict markers', 'git-conflict-marker-audit', 'filesystem', 'quality'),
             ('Playwright missing shards', 'playwright-run-audit', 'quality', 'data'),
+            ('Retry-After', 'retry-budget-lab', 'protocol', 'data'),
+            ('Retry-After backoff', 'retry-budget-lab', 'protocol', 'data'),
+            ('missing source map sources', 'source-map-reference-audit', 'filesystem', 'data'),
         )
         for query, expected_slug, category, other_category in cases:
             for args, expected in (([], [expected_slug]),
