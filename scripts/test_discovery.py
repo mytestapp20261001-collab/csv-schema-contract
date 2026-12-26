@@ -136,6 +136,11 @@ class DiscoveryTests(unittest.TestCase):
             ('Retry-After', 'retry-budget-lab', 'protocol', 'data'),
             ('Retry-After backoff', 'retry-budget-lab', 'protocol', 'data'),
             ('missing source map sources', 'source-map-reference-audit', 'filesystem', 'data'),
+            ('broken symbolic links', 'symlink-scope-audit', 'filesystem', 'quality'),
+            ('symbolic link loops', 'symlink-scope-audit', 'filesystem', 'quality'),
+            ('hard links', 'hardlink-size-audit', 'filesystem', 'quality'),
+            ('hard link allocation', 'hardlink-size-audit', 'filesystem', 'quality'),
+            ('duplicate ZIP entries', 'zip-member-preflight', 'filesystem', 'quality'),
         )
         for query, expected_slug, category, other_category in cases:
             for args, expected in (([], [expected_slug]),
