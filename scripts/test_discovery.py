@@ -141,6 +141,11 @@ class DiscoveryTests(unittest.TestCase):
             ('hard links', 'hardlink-size-audit', 'filesystem', 'quality'),
             ('hard link allocation', 'hardlink-size-audit', 'filesystem', 'quality'),
             ('duplicate ZIP entries', 'zip-member-preflight', 'filesystem', 'quality'),
+            ('TAR path traversal', 'tar-member-preflight', 'filesystem', 'quality'),
+            ('TAR symlink escape', 'tar-member-preflight', 'filesystem', 'quality'),
+            ('TAR duplicate destinations', 'tar-member-preflight', 'filesystem', 'quality'),
+            ('HTTP redirect loop', 'redirect-chain-audit', 'protocol', 'filesystem'),
+            ('HTTP redirect downgrade', 'redirect-chain-audit', 'protocol', 'filesystem'),
         )
         for query, expected_slug, category, other_category in cases:
             for args, expected in (([], [expected_slug]),
